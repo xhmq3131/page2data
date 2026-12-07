@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Service — page2data</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#151b23; --border:#232c38; --text:#e6edf3;
+    --muted:#8b98a8; --accent:#4ade80;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:64px 24px 96px}
+  nav{
+    display:flex; gap:24px; align-items:center; padding:20px 24px;
+    border-bottom:1px solid var(--border);
+  }
+  nav a.brand{font-weight:700; color:var(--text); text-decoration:none; letter-spacing:-.01em}
+  nav a.brand span{color:var(--accent)}
+  nav .links{margin-left:auto; display:flex; gap:20px}
+  nav .links a{color:var(--muted); text-decoration:none; font-size:14px}
+  nav .links a:hover{color:var(--text)}
+  h1{font-size:34px; line-height:1.2; letter-spacing:-.02em; margin:0 0 8px}
+  .updated{color:var(--muted); font-size:14px; margin:0 0 40px}
+  h2{font-size:20px; margin:40px 0 12px; letter-spacing:-.01em}
+  p,li{color:#c9d4e0}
+  ul{padding-left:22px}
+  li{margin:6px 0}
+  a{color:var(--accent)}
+  code{
+    background:var(--panel); border:1px solid var(--border); border-radius:4px;
+    padding:1px 6px; font-size:14px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  .callout{
+    background:var(--panel); border:1px solid var(--border); border-left:3px solid var(--accent);
+    border-radius:6px; padding:16px 20px; margin:24px 0;
+  }
+  .callout p{margin:0}
+  .callout.warn{border-left-color:#fbbf24}
+  table{width:100%; border-collapse:collapse; margin:20px 0; font-size:15px}
+  th,td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); vertical-align:top}
+  th{color:var(--muted); font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.04em}
+  footer{
+    margin-top:72px; padding-top:24px; border-top:1px solid var(--border);
+    color:var(--muted); font-size:14px; display:flex; gap:20px; flex-wrap:wrap;
+  }
+  footer a{color:var(--muted); text-decoration:none}
+  footer a:hover{color:var(--text)}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="index.html">page2data<span>.</span></a>
+  <div class="links">
+    <a href="index.html">Product</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="#support">Support</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <h1>Terms of Service</h1>
+  <p class="updated">Last updated: 8 December 2026</p>
+
+  <div class="callout">
+    <p><strong>The short version:</strong> buy a license, use the tool on your own machines, don't resell it as a tool. 14-day refund, no questions. The software is provided as-is, and you are responsible for respecting the sites you scrape.</p>
+  </div>
+
+  <h2>1. Agreement</h2>
+  <p>By purchasing or using page2data you agree to these terms. If you do not agree, do not use the software.</p>
+
+  <h2>2. What you are buying</h2>
+  <p>A license to use the software, not the software itself, and not a service. The license is granted by the terms in <code>LICENSE-TOOLKIT.txt</code>, which is included in the download and forms part of this agreement.</p>
+  <table>
+    <thead><tr><th>Plan</th><th>Price</th><th>What it includes</th></tr></thead>
+    <tbody>
+      <tr><td>Free</td><td>$0</td><td>The core extractor under the MIT license, published publicly. No pagination, no batch mode, no recipe set.</td></tr>
+      <tr><td>Toolkit</td><td>$19 one-time</td><td>Pagination, batch/concurrent mode, cookie-jar session reuse, 30 built-in recipes, and all 2.x updates.</td></tr>
+    </tbody>
+  </table>
+  <p>Prices are in US dollars and exclude any sales tax or VAT, which is calculated and collected at checkout by our Merchant of Record.</p>
+
+  <h2>3. License scope</h2>
+  <ul>
+    <li><strong>One license, one developer.</strong> A team of up to five developers at the same company may share one license.</li>
+    <li>You may use it for unlimited personal and commercial projects, including client work.</li>
+    <li>You may modify it and keep your modifications private.</li>
+    <li>You may ship it as part of a product you deliver, provided the tool is not the main thing being sold.</li>
+  </ul>
+
+  <h2>4. What you may not do</h2>
+  <ul>
+    <li>Resell, sublicense, rent, or redistribute the Toolkit as a standalone product, template, course asset, or bundle.</li>
+    <li>Publish its source, in whole or substantial part, on a public repository or file-sharing service.</li>
+    <li>Share your download or license key with people outside your organization.</li>
+  </ul>
+
+  <h2>5. Refunds</h2>
+  <div class="callout">
+    <p><strong>14 days, any reason, no questions asked.</strong> Email us from the address you purchased with and the payment is reversed. No form, no survey, no "reason required" field.</p>
+  </div>
+  <p>After 14 days, purchases are final. If something is genuinely broken and we cannot fix it, we will refund regardless of elapsed time — tell us what broke.</p>
+
+  <h2>6. Support</h2>
+  <p>Email support is included. We answer within two business days, usually faster. Support covers installation, usage, and bugs. It does not cover writing your scraping scripts for you, though we are happy to point you at the right recipe.</p>
+
+  <h2>7. Updates</h2>
+  <p>All 2.x releases are included at no extra cost and are delivered by email or the same download link. A future major version (3.0+) may be sold separately; existing licenses keep working on the version they were sold for.</p>
+
+  <h2>8. Your responsibilities when scraping</h2>
+  <div class="callout warn">
+    <p><strong>You are responsible for how you use this tool.</strong> That means: respect <code>robots.txt</code>, respect rate limits, respect the terms of service of the sites you access, and do not collect personal data you have no lawful basis to collect.</p>
+  </div>
+  <p>The software deliberately contains <strong>no CAPTCHA solving</strong>, <strong>no proxy rotation</strong>, and <strong>no anti-bot circumvention</strong>. Adding such features yourself is outside the scope of this license and at your own risk. Some sites prohibit automated access entirely; deciding whether a given site permits it is your call, not ours.</p>
+
+  <h2>9. Disclaimer of warranty</h2>
+  <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. We do not warrant that it will work on every site, that a given selector will keep working after a site redesign, or that output will be complete for any particular site.</p>
+
+  <h2>10. Limitation of liability</h2>
+  <p>TO THE MAXIMUM EXTENT PERMITTED BY LAW, OUR TOTAL LIABILITY ARISING FROM THIS AGREEMENT IS LIMITED TO THE AMOUNT YOU PAID US FOR THE LICENSE. WE ARE NOT LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES, INCLUDING LOST PROFITS, LOST DATA, OR BUSINESS INTERRUPTION.</p>
+
+  <h2>11. Termination</h2>
+  <p>This license terminates automatically if you breach section 4 or section 8. On termination you must stop using and delete all copies, but you remain liable for any prior breach.</p>
+
+  <h2>12. Governing terms</h2>
+  <p>These terms are governed by the laws applicable at the Merchant of Record's registered location, without regard to conflict-of-law rules. If any provision is unenforceable, the rest remains in effect. We may update these terms; the date at the top changes when we do, and material changes will be announced by email to existing customers.</p>
+
+  <h2>13. Contact</h2>
+  <p id="support">Questions, refunds, license transfers: <code>[SUPPORT_EMAIL]</code></p>
+
+  <footer>
+    <a href="index.html">← Back to product</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+</div>
+</body>
+</html>

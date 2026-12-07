@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>page2data — turn any web page into CSV in one command</title>
+<meta name="description" content="A zero-dependency Python tool that turns any HTML page into clean CSV or JSON rows. No BeautifulSoup, no browser, no pip install.">
+<style>
+  :root{
+    --bg:#0a0c10; --panel:#11141b; --line:#1e2430; --ink:#e8ecf2;
+    --dim:#8b96a8; --accent:#4ade80; --accent2:#38bdf8; --warn:#fbbf24;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+       line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,12,16,.86);backdrop-filter:blur(10px);z-index:10}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:650;letter-spacing:-.01em}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+  nav{display:flex;gap:20px;font-size:14px;color:var(--dim)}
+  nav a{color:var(--dim)}
+  .hero{padding:76px 0 56px}
+  h1{font-size:clamp(30px,5vw,50px);line-height:1.12;letter-spacing:-.025em;margin:0 0 18px;font-weight:700}
+  h1 em{font-style:normal;background:linear-gradient(92deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:17px;color:var(--dim);max-width:660px;margin:0 0 30px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:9px;
+       font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+  .btn:hover{text-decoration:none;border-color:#2c3648}
+  .btn.primary{background:var(--accent);color:#04140a;border-color:transparent}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .tagline{font-size:13px;color:var(--dim);font-family:var(--mono)}
+
+  .term{margin:44px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+  .term .bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:#0d1016}
+  .term .bar i{width:10px;height:10px;border-radius:50%;background:#2a3242;display:block}
+  pre{margin:0;padding:18px 20px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.75}
+  .c-cmd{color:#cdd6e4}
+  .c-flag{color:var(--accent2)}
+  .c-str{color:#f0b86e}
+  .c-out{color:var(--accent)}
+  .c-dim{color:#5d6a7e}
+
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 28px;font-weight:600}
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .card{border:1px solid var(--line);border-radius:11px;padding:20px;background:var(--panel)}
+  .card h3{margin:0 0 8px;font-size:15.5px;font-weight:650;letter-spacing:-.01em}
+  .card p{margin:0;font-size:14px;color:var(--dim)}
+  .card .k{font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:10px;display:block}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--dim);font-weight:600;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+  code{font-family:var(--mono);font-size:12.8px;background:#0d1016;border:1px solid var(--line);
+       padding:2px 6px;border-radius:5px;color:#d5deec}
+  td code{white-space:nowrap}
+
+  .price{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .plan{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--panel);display:flex;flex-direction:column}
+  .plan.hot{border-color:#2c5a3e;box-shadow:0 0 0 1px rgba(74,222,128,.15) inset}
+  .plan .name{font-size:15px;font-weight:650;margin-bottom:4px}
+  .plan .amt{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:8px 0 2px}
+  .plan .amt small{font-size:14px;font-weight:500;color:var(--dim);letter-spacing:0}
+  .plan ul{list-style:none;padding:0;margin:16px 0 22px;font-size:14px;color:var(--dim)}
+  .plan li{padding:5px 0 5px 22px;position:relative}
+  .plan li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+  .plan .btn{margin-top:auto;justify-content:center}
+
+  details{border-bottom:1px solid var(--line);padding:15px 0}
+  summary{cursor:pointer;font-weight:600;font-size:14.5px}
+  details p{color:var(--dim);font-size:14px;margin:10px 0 0}
+
+  footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .note{border-left:2px solid var(--warn);padding:12px 16px;background:#161208;border-radius:0 8px 8px 0;
+        font-size:13.5px;color:#d9cba6;margin-top:18px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>page2data</div>
+    <nav>
+      <a href="#usage">Usage</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <h1>Turn any web page into <em>clean CSV</em> in one command.</h1>
+  <p class="sub">
+    A single Python file that fetches a page, parses it with a tiny CSS-subset selector engine,
+    and writes structured rows. No BeautifulSoup, no lxml, no browser. Standard library only,
+    so it runs where <code>pip install</code> is not an option.
+  </p>
+  <div class="cta">
+    <a class="btn primary" href="#pricing">Get the toolkit — $19</a>
+    <a class="btn" href="#usage">See usage</a>
+    <span class="tagline">python 3.9+ · 0 dependencies · 1 file</span>
+  </div>
+
+  <div class="term">
+    <div class="bar"><i></i><i></i><i></i></div>
+<pre><span class="c-dim">$</span> <span class="c-cmd">python page2data.py</span> https://news.ycombinator.com/ \
+    <span class="c-flag">--select</span> <span class="c-str">"tr.athing"</span> \
+    <span class="c-flag">--fields</span> <span class="c-str">"rank=span.rank|title=span.titleline a|url=span.titleline a@href"</span> \
+    <span class="c-flag">--out</span> hn.csv
+
+<span class="c-out">rank,title,url</span>
+<span class="c-out">1.,Materia-UI: A Final Fantasy VII UI component library,https://www.materia-ui.com/</span>
+<span class="c-out">2.,Exit Signs: A Deep Dive into the Backhaul Infrastructure of Residential Proxies,https://arxiv.org/abs/2612.07426</span>
+<span class="c-out">3.,GitHub needs collective moderation primitives,https://blog.yossarian.net/2026/12/07/...</span></pre>
+  </div>
+</div>
+
+<section id="why">
+  <div class="wrap">
+    <h2>Why this exists</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="k">0 deps</span>
+        <h3>Nothing to install</h3>
+        <p>One file. No virtualenv, no wheel, no compile step. Copy it to a locked-down box and run it.</p>
+      </div>
+      <div class="card">
+        <span class="k">0.3 s</span>
+        <h3>No browser overhead</h3>
+        <p>200 MB of Chromium to read a table is absurd. This parses the served HTML directly.</p>
+      </div>
+      <div class="card">
+        <span class="k">CSS subset</span>
+        <h3>Selectors you already know</h3>
+        <p><code>.card</code>, <code>#list &gt; div</code>, <code>td:nth-child(2)</code>, <code>a + b</code> — small, predictable grammar.</p>
+      </div>
+      <div class="card">
+        <span class="k">CSV / JSON</span>
+        <h3>Pipes into anything</h3>
+        <p>UTF-8 with BOM so Excel opens it correctly. Or <code>--format json</code> straight into <code>jq</code>.</p>
+      </div>
+      <div class="card">
+        <span class="k">stdin</span>
+        <h3>Composes with curl</h3>
+        <p><code>curl -s URL | python page2data.py - --select ".row"</code> — fetch however you like.</p>
+      </div>
+      <div class="card">
+        <span class="k">tested</span>
+        <h3>20 unit tests</h3>
+        <p>DOM tolerance, all combinators, pseudo-classes, extraction, dedupe and CLI exit codes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="usage">
+  <div class="wrap">
+    <h2>Usage</h2>
+    <table>
+      <thead><tr><th>Option</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>--select</code></td><td>Container selector. Each match becomes one row.</td></tr>
+        <tr><td><code>--fields</code></td><td><code>name=selector[@attr]</code>, joined by <code>|</code></td></tr>
+        <tr><td><code>--out</code></td><td>Output path. <code>.csv</code> or <code>.json</code>; omit for stdout.</td></tr>
+        <tr><td><code>--dedupe</code></td><td>Drop duplicate rows.</td></tr>
+        <tr><td><code>--limit N</code></td><td>Stop after N rows.</td></tr>
+        <tr><td><code>--header K:V</code></td><td>Extra request header (cookies, auth), repeatable.</td></tr>
+        <tr><td><code>--dump-selectors</code></td><td>Show node counts per selector — debugging aid.</td></tr>
+      </tbody>
+    </table>
+    <div class="note">
+      <strong>Honest limit:</strong> this does not execute JavaScript. If rows are rendered client-side,
+      the served HTML contains no rows and <code>--dump-selectors</code> reports <code>0</code>.
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <div class="price">
+      <div class="plan">
+        <div class="name">Free</div>
+        <div class="amt">$0</div>
+        <ul>
+          <li>page2data.py, full source</li>
+          <li>All selectors &amp; combinators</li>
+          <li>CSV + JSON output</li>
+          <li>MIT licensed</li>
+        </ul>
+        <a class="btn" href="#pricing">Download from GitHub</a>
+      </div>
+      <div class="plan hot">
+        <div class="name">Toolkit</div>
+        <div class="amt">$19 <small>one-time</small></div>
+        <ul>
+          <li>Everything in Free</li>
+          <li><strong>pagination driver</strong> — walk next-page links automatically</li>
+          <li><strong>batch mode</strong> — dozens of URLs from a file, concurrent</li>
+          <li><strong>selector recipes</strong> — 30 ready-made configs (HN, GitHub issues, tables, listings)</li>
+          <li><strong>session mode</strong> — cookie jar reuse across requests</li>
+          <li>Lifetime updates</li>
+        </ul>
+        <a class="btn primary" href="#pricing">Buy the toolkit</a>
+      </div>
+    </div>
+    <p style="color:var(--dim);font-size:13.5px;margin-top:22px">
+      The Pro additions are the three things every real scraping job needs and the free file deliberately omits:
+      pagination, batching, and session reuse.
+    </p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>FAQ</h2>
+    <details><summary>Does it run JavaScript?</summary>
+      <p>No. It parses the HTML the server returns. For client-rendered pages you need a browser; this tool will tell you honestly when the page has no rows (<code>--dump-selectors</code> → 0 matches).</p></details>
+    <details><summary>What Python do I need?</summary>
+      <p>3.9 or newer. Tested on 3.11. No third-party packages, no build step.</p></details>
+    <details><summary>Can it log in?</summary>
+      <p>Pass a cookie via <code>--header "Cookie:session=..."</code>. The Pro toolkit adds a cookie jar so a login response persists across pages.</p></details>
+    <details><summary>Why not just use BeautifulSoup?</summary>
+      <p>If you have pip and a virtualenv, BeautifulSoup is fine. This exists for the boxes where you don't — CI runners, embedded environments, corporate images, locked-down servers.</p></details>
+    <details><summary>Refunds?</summary>
+      <p>14 days, no questions asked. Email support.</p></details>
+    <details><summary>License?</summary>
+      <p>MIT for the free tool. The Pro toolkit is licensed per developer, unlimited projects.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>page2data — zero-dependency web data extraction</div>
+    <div><a href="mailto:xhmq313172@gmail.com">xhmq313172@gmail.com</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
